@@ -1,5 +1,5 @@
 /*
- * WeDoBizness homepage FX (loaded deferred, after motion.js, on index.html only)
+ * WeDoBizness homepage FX (loaded deferred, after motion.js, on index.html and the landing pages)
  *
  * Speed rules (measured with Lighthouse, see README):
  *  - Nothing here runs before the page has loaded and gone idle.
@@ -76,7 +76,7 @@
   cta.setAttribute('aria-label', 'Quick actions');
   cta.innerHTML =
     '<a class="go" href="#apply">Apply to work with us <span aria-hidden="true">→</span></a>' +
-    '<a class="alt" href="#guide">$29 playbook</a>';
+    (doc.getElementById('guide') ? '<a class="alt" href="#guide">$29 playbook</a>' : '<a class="alt" href="/#guide">Get the playbook</a>');
   doc.body.appendChild(cta);
 
   var shown = false;
